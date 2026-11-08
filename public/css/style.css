@@ -1,6 +1,6 @@
-
+/* ---------- ZÁKLAD ---------- */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box;   /* padding sa započíta do šírky, nič nepretečie */
 }
 
 body {
@@ -14,6 +14,7 @@ a {
     text-decoration: none;
 }
 
+/* ---------- HLAVIČKA (mobil: všetko pod sebou) ---------- */
 .hlavicka {
     display: flex;
     flex-wrap: wrap;
@@ -228,4 +229,99 @@ a {
         max-width: 1320px;
         margin: 0 auto;
     }
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    text-align: center;
+    color: #14262b;
+    background-color: #86c0c0;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-pridat {
+    font-weight: bold;
+    background-color: #ff9100;
+}
+
+.btn-zmazat {
+    color: white;
+    background-color: #c00000;
+}
+
+.hladanie .btn-pridat {
+    margin-bottom: 16px;
+}
+
+.akcie {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.akcie form {
+    flex: 1;
+    margin: 0;
+}
+
+.akcie > .btn {
+    flex: 1;
+}
+
+.akcie form .btn {
+    width: 100%;
+}
+
+.prazdny {
+    padding: 24px 16px 0 16px;
+    text-align: center;
+}
+
+.formular {
+    max-width: 600px;
+    margin: 24px auto;
+    padding: 24px 16px;
+    background-color: white;
+    border: 1px solid #dde5e3;
+    border-radius: 10px;
+}
+
+.formular h1 {
+    margin: 0 0 16px 0;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+.formular label {
+    display: block;
+    margin: 12px 0 4px 0;
+    font-weight: bold;
+}
+
+.formular input[type="text"],
+.formular input[type="number"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 1px solid #a9bab7;
+    border-radius: 6px;
+}
+
+.formular .riadok-checkbox {
+    margin: 16px 0;
+}
+
+.formular .riadok-checkbox label {
+    display: inline;
+    font-weight: normal;
+}
+
+.formular .akcie {
+    margin-top: 24px;
 }

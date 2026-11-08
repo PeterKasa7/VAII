@@ -2,18 +2,25 @@
 
 namespace App\Controllers;
 
+use App\Models\Book;
 use Framework\Core\BaseController;
+use Framework\Http\HttpException;
 use Framework\Http\Request;
 use Framework\Http\Responses\Response;
 
 /**
  * Class CatalogController
+ * Katalóg kníh s CRUD operáciami nad tabuľkou `books` (model App\Models\Book).
  *
+ *  - index  : zoznam kníh
+ *  - create : formulár a uloženie novej knihy
+ *  - edit   : formulár a uloženie zmien knihy
+ *  - delete : zmazanie knihy
  */
 class CatalogController extends BaseController
 {
     /**
-     * Všetky akcie sú dostupné všetkým používateľom.
+     * Všetky akcie sú dostupné všetkým používateľom (prihlasovanie sa zatiaľ nerieši).
      */
     public function authorize(Request $request, string $action): bool
     {
@@ -21,10 +28,86 @@ class CatalogController extends BaseController
     }
 
     /**
-     * Zobrazí katalóg kníh (pohľad App/Views/Catalog/index.view.php).
+     * Zobrazí zoznam kníh načítaný z databázy (pohľad App/Views/Catalog/index.view.php).
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        $books = Book::getAll(null, [], 'title');
+
+        return $this->html(['books' => $books]);
+    }
+
+    /**
+     * GET zobrazí prázdny formulár, POST uloží novú knihu a presmeruje na zoznam.
+     */
+    public function create(Request $request): Response
+    {
+        $book = new Book();
+
+        if ($request->isPost()) {
+            $this->fillBook($book, $request);
+            $book->save();
+
+            return $this->redirect($this->url('catalog.index'));
+        }
+
+        return $this->html([
+            'book' => $book,
+            'heading' => 'Pridať knihu',
+            'formUrl' => $this->url('catalog.create'),
+        ], 'form');
+    }
+
+    /**
+     * GET zobrazí formulár s údajmi knihy, POST uloží zmeny a presmeruje na zoznam.
+     */
+    public function edit(Request $request): Response
+    {
+        $book = Book::getOne($request->value('id'));
+        if ($book === null) {
+            throw new HttpException(404, 'Kniha neexistuje.');
+        }
+
+        if ($request->isPost()) {
+            $this->fillBook($book, $request);
+            $book->save();
+
+            return $this->redirect($this->url('catalog.index'));
+        }
+
+        return $this->html([
+            'book' => $book,
+            'heading' => 'Upraviť knihu',
+            'formUrl' => $this->url('catalog.edit', ['id' => $book->id]),
+        ], 'form');
+    }
+
+    /**
+     * Zmaže knihu (len cez POST, aby ju nezmazal obyčajný odkaz) a presmeruje na zoznam.
+     */
+    public function delete(Request $request): Response
+    {
+        if ($request->isPost()) {
+            $book = Book::getOne($request->post('id'));
+            if ($book !== null) {
+                $book->delete();
+            }
+        }
+
+        return $this->redirect($this->url('catalog.index'));
+    }
+
+    /**
+     * Prenesie údaje z formulára do modelu. Text sa načíta pomocou ORM (setFromRequest), číselný rok
+     * a zaškrtávacie políčko sa prevádzajú ručne, lebo prázdne pole alebo nezaškrtnutý checkbox
+     * nemajú v požiadavke hodnotu.
+     */
+    private function fillBook(Book $book, Request $request): void
+    {
+        $book->setFromRequest($request, ['title', 'author', 'genre']);
+
+        $year = trim((string)$request->post('year'));
+        $book->year = $year === '' ? null : (int)$year;
+        $book->available = $request->post('available') ? 1 : 0;
     }
 }
