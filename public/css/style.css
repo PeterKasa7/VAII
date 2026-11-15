@@ -1,6 +1,6 @@
-/* ---------- ZÁKLAD ---------- */
+
 * {
-    box-sizing: border-box;   /* padding sa započíta do šírky, nič nepretečie */
+    box-sizing: border-box;
 }
 
 body {
@@ -14,7 +14,6 @@ a {
     text-decoration: none;
 }
 
-/* ---------- HLAVIČKA (mobil: všetko pod sebou) ---------- */
 .hlavicka {
     display: flex;
     flex-wrap: wrap;
@@ -324,4 +323,18 @@ a {
 
 .formular .akcie {
     margin-top: 24px;
+}
+
+.formular select {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    font-size: 16px;
+    border: 1px solid #a9bab7;
+    border-radius: 6px;
+}
+
+.info h2 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
 }

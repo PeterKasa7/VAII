@@ -1,11 +1,11 @@
 <?php
 
 /** @var \App\Models\Book[] $books */
+/** @var array $authors */
 /** @var \Framework\Support\LinkGenerator $link */
 
 // Pohľad katalógu kníh. Zobrazuje ho CatalogController::index(), knihy sa načítavajú z databázy.
 
-// Farby obálok sa striedajú podľa poradia knihy.
 $colors = ['oranzova', 'tyrkysova', 'modra', 'cervena', 'zelena', 'fialova'];
 ?>
 
@@ -34,7 +34,7 @@ $colors = ['oranzova', 'tyrkysova', 'modra', 'cervena', 'zelena', 'fialova'];
         <article class="kniha">
             <div class="obalka <?= $colors[$i % count($colors)] ?>">
                 <h2><?= e($book->title) ?></h2>
-                <p><?= e($book->author) ?></p>
+                <p><?= e($authors[$book->author_id] ?? '–') ?></p>
             </div>
             <div class="info">
                 <p>Rok vydania: <?= e($book->year ?? '–') ?></p>

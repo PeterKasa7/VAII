@@ -1,6 +1,7 @@
 <?php
 
 /** @var \App\Models\Book $book */
+/** @var \App\Models\Author[] $authors */
 /** @var string $heading */
 /** @var string $formUrl */
 /** @var \Framework\Support\LinkGenerator $link */
@@ -15,8 +16,13 @@
         <label for="title">Názov</label>
         <input type="text" id="title" name="title" maxlength="150" required value="<?= e($book->title) ?>">
 
-        <label for="author">Autor</label>
-        <input type="text" id="author" name="author" maxlength="100" required value="<?= e($book->author) ?>">
+        <label for="author_id">Autor</label>
+        <select id="author_id" name="author_id" required>
+            <option value="">-- vyberte autora --</option>
+            <?php foreach ($authors as $author) { ?>
+                <option value="<?= e($author->id) ?>" <?= $author->id == $book->author_id ? 'selected' : '' ?>><?= e($author->name) ?></option>
+            <?php } ?>
+        </select>
 
         <label for="genre">Žáner</label>
         <input type="text" id="genre" name="genre" maxlength="50" value="<?= e($book->genre) ?>">

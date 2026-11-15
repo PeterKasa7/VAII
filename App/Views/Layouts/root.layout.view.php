@@ -28,6 +28,7 @@ $current = strtolower($_GET['c'] ?? 'home');
 
     <nav class="menu">
         <a <?= $current == 'catalog' ? 'class="aktivna"' : '' ?> href="<?= $link->url('catalog.index') ?>">Katalóg</a>
+        <a <?= $current == 'author' ? 'class="aktivna"' : '' ?> href="<?= $link->url('author.index') ?>">Autori</a>
         <a href="#">Moje výpožičky</a>
         <a href="#">Správa kníh</a>
     </nav>

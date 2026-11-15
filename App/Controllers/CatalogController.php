@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Models\Author;
 use App\Models\Book;
 use Framework\Core\BaseController;
 use Framework\Http\HttpException;
@@ -12,10 +13,11 @@ use Framework\Http\Responses\Response;
  * Class CatalogController
  * Katalóg kníh s CRUD operáciami nad tabuľkou `books` (model App\Models\Book).
  *
- *  - index  : zoznam kníh
- *  - create : formulár a uloženie novej knihy
- *  - edit   : formulár a uloženie zmien knihy
- *  - delete : zmazanie knihy
+ *  - index  : zoznam kníh (Read)
+ *  - create : formulár a uloženie novej knihy (Create)
+ *  - edit   : formulár a uloženie zmien knihy (Update)
+ *  - delete : zmazanie knihy (Delete)
+ *
  */
 class CatalogController extends BaseController
 {
@@ -34,7 +36,13 @@ class CatalogController extends BaseController
     {
         $books = Book::getAll(null, [], 'title');
 
-        return $this->html(['books' => $books]);
+        // mená autorov (id => meno) pre zobrazenie prepojenia kniha -> autor
+        $authors = [];
+        foreach (Author::getAll() as $author) {
+            $authors[$author->id] = $author->name;
+        }
+
+        return $this->html(['books' => $books, 'authors' => $authors]);
     }
 
     /**
@@ -53,6 +61,7 @@ class CatalogController extends BaseController
 
         return $this->html([
             'book' => $book,
+            'authors' => Author::getAll(null, [], 'name'),
             'heading' => 'Pridať knihu',
             'formUrl' => $this->url('catalog.create'),
         ], 'form');
@@ -77,6 +86,7 @@ class CatalogController extends BaseController
 
         return $this->html([
             'book' => $book,
+            'authors' => Author::getAll(null, [], 'name'),
             'heading' => 'Upraviť knihu',
             'formUrl' => $this->url('catalog.edit', ['id' => $book->id]),
         ], 'form');
@@ -104,7 +114,8 @@ class CatalogController extends BaseController
      */
     private function fillBook(Book $book, Request $request): void
     {
-        $book->setFromRequest($request, ['title', 'author', 'genre']);
+        $book->setFromRequest($request, ['title', 'genre']);
+        $book->author_id = (int)$request->post('author_id');
 
         $year = trim((string)$request->post('year'));
         $book->year = $year === '' ? null : (int)$year;
