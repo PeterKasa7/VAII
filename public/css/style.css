@@ -338,3 +338,24 @@ a {
     margin: 0 0 8px 0;
     font-size: 18px;
 }
+
+/* js */
+[hidden] {
+    display: none !important;
+}
+
+.hladanie form select {
+    background-color: white;
+}
+
+#book-counter {
+    margin: 12px 0 0 0;
+}
+
+.hladanie form {
+    flex-wrap: wrap;
+}
+
+.hladanie form input[type="search"] {
+    min-width: 200px;
+}
