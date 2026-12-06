@@ -3,6 +3,7 @@
 /** @var \App\Models\Author $author */
 /** @var \App\Models\Book[] $books */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 
 // Detail autora a zoznam jeho kníh. Zobrazuje ho AuthorController::detail().
 ?>
@@ -24,9 +25,11 @@
                 <h2><?= e($book->title) ?></h2>
                 <p>Rok vydania: <?= e($book->year ?? '–') ?></p>
                 <p>Žáner: <?= e($book->genre ?? '–') ?></p>
+                <?php if ($user->isLoggedIn() && $user->isAdmin()) { ?>
                 <div class="akcie">
                     <a class="btn" href="<?= $link->url('catalog.edit', ['id' => $book->id]) ?>">Upraviť knihu</a>
                 </div>
+                <?php } ?>
             </div>
         </article>
     <?php } ?>

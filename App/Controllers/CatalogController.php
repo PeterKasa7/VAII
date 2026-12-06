@@ -22,11 +22,15 @@ use Framework\Http\Responses\Response;
 class CatalogController extends BaseController
 {
     /**
-     * Všetky akcie sú dostupné všetkým používateľom (prihlasovanie sa zatiaľ nerieši).
+     * Zoznam kníh si môže pozrieť ktokoľvek. Pridávať, upravovať a mazať knihy môže len admin.
+     * Kontrola prebieha na serveri, takže platí aj pri priamom zadaní URL alebo odoslaní POST.
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return match ($action) {
+            'create', 'edit', 'delete' => $this->user->isLoggedIn() && $this->user->isAdmin(),
+            default => true,
+        };
     }
 
     /**

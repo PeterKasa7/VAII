@@ -34,8 +34,13 @@ $current = strtolower($_GET['c'] ?? 'home');
     </nav>
 
     <div class="prihlasenie">
-        <a href="#">Prihlásenie</a>
-        <a class="tlacidlo" href="#">Registrácia</a>
+        <?php if ($user->isLoggedIn()) { ?>
+            <span><?= e($user->getName()) ?><?= $user->isAdmin() ? ' (admin)' : '' ?></span>
+            <a class="tlacidlo" href="<?= $link->url('auth.logout') ?>">Odhlásiť</a>
+        <?php } else { ?>
+            <a href="<?= $link->url('auth.login') ?>">Prihlásenie</a>
+            <a class="tlacidlo" href="<?= $link->url('auth.register') ?>">Registrácia</a>
+        <?php } ?>
     </div>
 </header>
 

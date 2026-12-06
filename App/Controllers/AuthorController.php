@@ -22,9 +22,15 @@ use Framework\Http\Responses\Response;
  */
 class AuthorController extends BaseController
 {
+    /**
+     * Zoznam a detail autorov je verejný. Pridávať, upravovať a mazať autorov môže len admin.
+     */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        return match ($action) {
+            'create', 'edit', 'delete' => $this->user->isLoggedIn() && $this->user->isAdmin(),
+            default => true,
+        };
     }
 
     public function index(Request $request): Response

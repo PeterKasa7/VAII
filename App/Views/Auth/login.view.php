@@ -2,39 +2,27 @@
 
 /** @var string|null $message */
 /** @var \Framework\Support\LinkGenerator $link */
-/** @var \Framework\Support\View $view */
 
-$view->setLayout('auth');
+// Prihlasovací formulár. Zobrazuje ho AuthController::login().
 ?>
 
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9 col-md-7 col-lg-5 mx-auto">
-            <div class="card card-signin my-5">
-                <div class="card-body">
-                    <h5 class="card-title text-center">Username</h5>
-                    <div class="text-center text-danger mb-3">
-                        <?= e($message ?? null) ?>
-                    </div>
-                    <form class="form-signin" method="post" action="<?= $link->url("login") ?>">
-                        <div class="form-label-group mb-3">
-                            <label for="username" class="form-label">Username</label>
-                            <input name="username" type="text" id="username" class="form-control" placeholder="Username"
-                                   required autofocus>
-                        </div>
+<section class="formular">
+    <h1>Prihlásenie</h1>
 
-                        <div class="form-label-group mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input name="password" type="password" id="password" class="form-control"
-                                   placeholder="Password" required>
-                        </div>
-                        <div class="text-center">
-                            <button class="btn btn-primary" type="submit" name="submit">Log in
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+    <?php if ($message) { ?>
+        <p class="chyba"><?= e($message) ?></p>
+    <?php } ?>
+
+    <form method="post" action="<?= $link->url('auth.login') ?>">
+        <label for="username">Meno</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Heslo</label>
+        <input type="password" id="password" name="password" required>
+
+        <div class="akcie">
+            <button type="submit" class="btn btn-pridat">Prihlásiť sa</button>
+            <a class="btn" href="<?= $link->url('auth.register') ?>">Registrácia</a>
         </div>
-    </div>
-</div>
+    </form>
+</section>

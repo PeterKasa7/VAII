@@ -3,15 +3,18 @@
 /** @var \App\Models\Book[] $books */
 /** @var array $authors */
 /** @var \Framework\Support\LinkGenerator $link */
+/** @var \Framework\Auth\AppUser $user */
 
-// Pohľad katalógu Zobrazuje CatalogController::index()
+// Pohľad katalógu kníh. Zobrazuje ho CatalogController::index(), knihy sa načítavajú z databázy.
 
 $colors = ['oranzova', 'tyrkysova', 'modra', 'cervena', 'zelena', 'fialova'];
 ?>
 
 <section class="hladanie">
     <h1>Nájdi si ďalšiu knihu</h1>
-    <a class="btn btn-pridat" href="<?= $link->url('catalog.create') ?>">Pridať knihu</a>
+    <?php if ($user->isLoggedIn() && $user->isAdmin()) { ?>
+        <a class="btn btn-pridat" href="<?= $link->url('catalog.create') ?>">Pridať knihu</a>
+    <?php } ?>
     <form id="filter-form">
         <input type="search" name="text" placeholder="Názov knihy alebo autor" aria-label="Hľadať knihu">
         <select name="genre" aria-label="Žáner">
@@ -54,14 +57,16 @@ $colors = ['oranzova', 'tyrkysova', 'modra', 'cervena', 'zelena', 'fialova'];
                 <p>Rok vydania: <?= e($book->year ?? '–') ?></p>
                 <p>Žáner: <?= e($book->genre ?? '–') ?></p>
                 <p>Dostupnosť: <?= $book->available ? 'dostupná' : 'požičaná' ?></p>
-                <div class="akcie">
-                    <a class="btn" href="<?= $link->url('catalog.edit', ['id' => $book->id]) ?>">Upraviť</a>
-                    <form method="post" action="<?= $link->url('catalog.delete') ?>"
-                          data-confirm="Naozaj zmazať knihu <?= e($book->title) ?>?">
-                        <input type="hidden" name="id" value="<?= e($book->id) ?>">
-                        <button type="submit" class="btn btn-zmazat">Zmazať</button>
-                    </form>
-                </div>
+                <?php if ($user->isLoggedIn() && $user->isAdmin()) { ?>
+                    <div class="akcie">
+                        <a class="btn" href="<?= $link->url('catalog.edit', ['id' => $book->id]) ?>">Upraviť</a>
+                        <form method="post" action="<?= $link->url('catalog.delete') ?>"
+                              data-confirm="Naozaj zmazať knihu <?= e($book->title) ?>?">
+                            <input type="hidden" name="id" value="<?= e($book->id) ?>">
+                            <button type="submit" class="btn btn-zmazat">Zmazať</button>
+                        </form>
+                    </div>
+                <?php } ?>
             </div>
         </article>
     <?php } ?>
